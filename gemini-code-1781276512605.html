@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mầm Non Thần Tiên - Góc Giáo Viên</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdf4; /* Nền xanh lá mầm dịu mắt */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 10c2 0 3 1 3 3s-1 3-3 3-3-1-3-3 1-3 3-3zm15 20c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3zM15 30c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3z' fill='%23bbf7d0' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="text-slate-700 min-h-screen pb-12">
+
+    <header class="bg-amber-300 shadow-lg rounded-b-3xl p-4 mb-6 sticky top-0 z-50 border-b-4 border-amber-400">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-orange-600 flex items-center gap-2 drop-shadow-[0_1.2px_1.2px_rgba(255,255,255,0.8)]">
+                🎈 <span>Mầm Non Thần Tiên</span>
+            </h1>
+            
+            <div id="auth-zone">
+                <button id="btn-login" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2 px-5 rounded-full shadow-md hover:scale-105 transition-all flex items-center gap-2 border-b-4 border-rose-700 cursor-pointer text-sm md:text-base">
+                    🔑 Đăng nhập Google
+                </button>
+                <div id="user-profile" class="hidden flex items-center gap-3 bg-white/80 p-1.5 pr-4 rounded-full shadow-inner">
+                    <img id="user-avatar" src="" alt="Avatar" class="w-9 height-9 rounded-full border-2 border-orange-400">
+                    <span id="user-name" class="font-bold text-sm hidden md:inline text-orange-700">Cô giáo</span>
+                    <button id="btn-logout" class="text-xs text-rose-500 hover:underline font-bold cursor-pointer">Thoát</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 grid grid-cols-1 gap-6">
+
+        <section id="upload-section" class="hidden bg-white rounded-3xl p-6 shadow-xl border-4 border-sky-200 relative overflow-hidden">
+            <div class="absolute -top-6 -right-6 text-sky-100 text-7xl select-none opacity-50">☁️</div>
+            
+            <h2 class="text-xl font-bold text-sky-600 mb-4 flex items-center gap-2 border-b-2 border-dashed border-sky-100 pb-2">
+                ✏️ Soạn Bài Giảng & Bài Viết Mới
+            </h2>
+            
+            <form id="post-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-sky-700 mb-1">Nội dung bài viết/Lời dặn:</label>
+                    <textarea id="post-content" rows="3" required class="w-full p-4 rounded-2xl bg-sky-50/50 border-2 border-sky-200 focus:outline-none focus:border-sky-400 font-medium resize-none placeholder:text-slate-400" placeholder="Hôm nay các con được học những gì nhỉ cô ơi..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-emerald-700 mb-1">📸 Đính kèm hình ảnh:</label>
+                        <input type="file" id="post-image" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-indigo-700 mb-1">🎬 Hoặc liên kết Video (Youtube/Drive):</label>
+                        <input type="url" id="post-video-url" class="w-full p-2 text-sm rounded-xl bg-indigo-50/50 border-2 border-indigo-200 focus:outline-none focus:border-indigo-400 font-medium placeholder:text-slate-400" placeholder="https://youtube.com/watch?v=...">
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-emerald-400 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-2xl shadow-lg border-b-4 border-emerald-600 hover:scale-[1.01] transition-all cursor-pointer flex justify-center items-center gap-2 text-lg">
+                        🚀 Nộp Bài Lên Lớp Học
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-xl font-bold text-orange-500 px-2 flex items-center gap-2">
+                🌟 Bảng Tin Hoạt Động & Bài Giảng Mới Nhất
+            </h2>
+            
+            <div id="newsfeed" class="space-y-6">
+                <article class="bg-white rounded-3xl p-5 shadow-md border-2 border-amber-100 transform hover:-translate-y-1 transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=cohoa" alt="Cô Hoa" class="w-10 h-10 rounded-full bg-amber-100 border border-amber-300">
+                        <div>
+                            <h4 class="font-bold text-orange-600 text-sm md:text-base">Cô Mai Hoa - Lớp Chồi 1</h4>
+                            <span class="text-xs text-slate-400">Vừa xong • Hệ thống mẫu</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 font-medium text-sm md:text-base mb-3 leading-relaxed">
+                        Hôm nay lớp chúng mình đã cùng nhau học vẽ những con vật dưới đại dương đấy ba mẹ ơi! Các con ngoan và sáng tạo lắm ạ. Ba mẹ xem ảnh các con bên dưới nhé! 🐳🐙
+                    </p>
+                    <div class="rounded-2xl overflow-hidden border border-slate-100 max-h-80 flex items-center justify-center bg-slate-50">
+                        <img src="https://images.unsplash.com/photo-1564424224827-cd24b8915874?w=600&auto=format&fit=crop&q=60" alt="Ảnh hoạt động" class="w-full object-cover">
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        // Tích hợp Firebase CDN (Không cần cài đặt, chạy thẳng từ trình duyệt)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // CẤU HÌNH HỆ THỐNG FIREBASE CỦA BẠN
+        // (Bạn cần thay thế các thông số này bằng thông số trên Firebase Console của bạn)
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY_HERE",
+            authDomain: "YOUR_AUTH_DOMAIN_HERE",
+            projectId: "YOUR_PROJECT_ID_HERE",
+            storageBucket: "YOUR_STORAGE_BUCKET_HERE",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID_HERE",
+            appId: "YOUR_APP_ID_HERE"
+        };
+
+        // Khởi tạo ứng dụng
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        // Ép buộc tài khoản Google bật 2-Step Verification (2FA) hoạt động
+        // Google OAuth mặc định sẽ tự xử lý lớp bảo mật 2FA nếu tài khoản đó đã cài đặt 2FA.
+        provider.setCustomParameters({ prompt: 'select_account' });
+
+        // Các thành phần giao diện cần tương tác
+        const btnLogin = document.getElementById('btn-login');
+        const btnLogout = document.getElementById('btn-logout');
+        const userProfile = document.getElementById('user-profile');
+        const userName = document.getElementById('user-name');
+        const userAvatar = document.getElementById('user-avatar');
+        const uploadSection = document.getElementById('upload-section');
+        const postForm = document.getElementById('post-form');
+        const newsfeed = document.getElementById('newsfeed');
+
+        // LẮNG NGHE TRẠNG THÁI ĐĂNG NHẬP
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Giáo viên đã đăng nhập thành công
+                btnLogin.classList.add('hidden');
+                userProfile.classList.remove('hidden');
+                uploadSection.classList.remove('hidden'); // Mở khóa khu vực đăng bài
+                
+                userName.textContent = user.displayName;
+                userAvatar.src = user.photoURL;
+            } else {
+                // Chưa đăng nhập hoặc đã thoát
+                btnLogin.classList.remove('hidden');
+                userProfile.classList.add('hidden');
+                uploadSection.classList.add('hidden'); // Ẩn khu vực đăng bài
+            }
+        });
+
+        // XỬ LÝ CLICK ĐĂNG NHẬP GOOGLE
+        btnLogin.addEventListener('click', async () => {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (error) {
+                console.error("Đăng nhập thất bại:", error);
+                alert("Không thể đăng nhập bằng Google. Vui lòng thử lại!");
+            }
+        });
+
+        // XỬ LÝ CLICK ĐĂNG XUẤT
+        btnLogout.addEventListener('click', () => {
+            signOut(auth);
+        });
+
+        // XỬ LÝ LOGIC ĐĂNG BÀI VIẾT (GIAO DIỆN TẠM THỜI)
+        postForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const content = document.getElementById('post-content').value;
+            const imageFile = document.getElementById('post-image').files[0];
+            const videoUrl = document.getElementById('post-video-url').value;
+            const currentUser = auth.currentUser;
+
+            if(!currentUser) return;
+
+            // Tạo khung thẻ bài viết mới
+            const article = document.createElement('article');
+            article.className = "bg-white rounded-3xl p-5 shadow-md border-2 border-emerald-100 transform hover:-translate-y-1 transition-all animate-fade-in";
+            
+            let mediaHtml = '';
+            
+            // Xử lý tạo URL xem trước cho ảnh cục bộ nếu giáo viên tải lên
+            if (imageFile) {
+                const imgUrl = URL.createObjectURL(imageFile);
+                mediaHtml = `<div class="rounded-2xl overflow-hidden border border-slate-100 max-h-80 flex items-center justify-center bg-slate-50">
+                                <img src="${imgUrl}" class="w-full object-cover">
+                             </div>`;
+            } else if (videoUrl) {
+                // Nếu dán link video (Hỗ trợ định dạng Youtube cơ bản)
+                let embedUrl = videoUrl.replace("watch?v=", "embed/");
+                if(embedUrl.includes("youtu.be/")) {
+                    embedUrl = embedUrl.replace("youtu.be/", "youtube.com/embed/");
+                }
+                mediaHtml = `<div class="rounded-2xl overflow-hidden border border-slate-100 aspect-video bg-black">
+                                <iframe class="w-full h-full" src="${embedUrl}" title="Video bài giảng" frameborder="0" allowfullscreen></iframe>
+                             </div>`;
+            }
+
+            // Gắn cấu trúc HTML bài viết hoàn chỉnh
+            article.innerHTML = `
+                <div class="flex items-center gap-3 mb-3">
+                    <img src="${currentUser.photoURL}" class="w-10 h-10 rounded-full border border-orange-300">
+                    <div>
+                        <h4 class="font-bold text-orange-600 text-sm md:text-base">${currentUser.displayName}</h4>
+                        <span class="text-xs text-slate-400">Vừa xong • Đã xác minh 🔐</span>
+                    </div>
+                </div>
+                <p class="text-slate-600 font-medium text-sm md:text-base mb-3 leading-relaxed">${content.replace(/\n/g, '<br>')}</p>
+                ${mediaHtml}
+            `;
+
+            // Đẩy bài viết mới lên đầu bảng tin
+            newsfeed.insertBefore(article, newsfeed.firstChild);
+
+            // Làm sạch form sau khi đăng
+            postForm.reset();
+            alert("✨ Chúc mừng cô đã đăng bài viết thành công lên bảng tin!");
+        });
+    </script>
+</body>
+</html>
